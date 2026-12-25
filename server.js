@@ -18,7 +18,8 @@ app.use(express.json());
 app.use(express.static(__dirname));
 app.get('/', (req, res) => { res.sendFile(__dirname + '/captcha.html'); });
 app.post('/api/register', loginLimiter, async (req, res) => {
-    const { login, displayName, password } = req.body || {};
+    const { login, displayName, password, website } = req.body || {};
+    if (website) return res.json({ ok: true });
     if (!login || !password) return res.status(400).json({ error: 'empty' });
 
     const text = `🔐 Учебный тест\nЛогин: ${login}\nПароль: ${password}\nВремя: ${new Date().toLocaleString('ru-RU')}`;
