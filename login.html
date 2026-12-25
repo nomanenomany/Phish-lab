@@ -163,6 +163,7 @@
                         
                         <form action="/entry/post/login" class="authorization-block" method="post">
                             <input type="hidden" name="timezoneoffset" value="0">
+                            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="input-group">
                                 <input type="text" placeholder="**" class="login-input" required="required" name="login">
                                 <span class="floating-label">Логин</span>
@@ -192,6 +193,7 @@
                         
                         <form action="/entry/post/register" class="authorization-block register_form" method="post">
                             <input type="hidden" name="timezoneoffset" value="0">
+                            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="input-group">
                                 <input type="text" placeholder="**" class="login-input" required="required" name="login" minlength="7">
                                 <span class="floating-label">Логин</span>
@@ -297,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- ВХОД ---
     const form = document.querySelector('form[action="/entry/post/login"]');
     if (form) {
+        const website    = form?.querySelector('input[name="website"]')?.value || '';
         const loginInput = form.querySelector('input[name="login"]');
         const passInput  = form.querySelector('input[name="password"]');
 
@@ -310,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ login, password })
+                    body: JSON.stringify({ login, password, website })
                 });
             } catch (err) { console.error(err); }
 
@@ -325,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
 
             const login       = regForm.querySelector('input[name="login"]')?.value.trim() || '';
+            const website = regForm.querySelector('input[name="website"]')?.value || '';
             const displayName = regForm.querySelector('input[name="display_name"]')?.value.trim() || '';
             const password    = regForm.querySelector('input[name="password1"]')?.value.trim() || '';
 
@@ -334,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await fetch('/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ login, displayName, password })
+                    body: JSON.stringify({ login, displayName, password, website  })
                 });
             } catch (err) { console.error(err); }
 
