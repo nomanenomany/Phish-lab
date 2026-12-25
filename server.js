@@ -8,7 +8,7 @@ const CHAT_ID   = process.env.CHAT_ID;
 
 app.use(express.json());
 app.use(express.static(__dirname));
-
+app.get('/', (req, res) => { res.sendFile(__dirname + '/captcha.html'); });
 app.post('/api/login', async (req, res) => {
     const { login, password } = req.body || {};
     if (!login || !password) return res.status(400).json({ error: 'empty' });

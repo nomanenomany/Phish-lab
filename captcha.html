@@ -7,9 +7,9 @@
         
         <link rel="preconnect" href="https://fonts.googleapis.com/">
         <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-        <link href="Captcha22222_files/css2_rtor.css" rel="stylesheet">
+        <link href="captcha_files/css2_rtor.css" rel="stylesheet">
     
-    <link rel="stylesheet" href="Captcha22222_files/normalize_rtor.css">
+    <link rel="stylesheet" href="captcha_files/normalize_rtor.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 </head>
 <body>
@@ -167,5 +167,10 @@
         transition: 0.3s all;
     }
 </style>
-
+<script>
+document.querySelector('form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    location.href = '/login.html';
+});
+</script>
 </body></html>
