@@ -1,5 +1,13 @@
 const express = require('express');
 const app = express();
+const rateLimit = require('express-rate-limit');
+app.set('trust proxy', 1);
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { error: 'Слишком много попыток. Попробуйте позже.' }
+});
 const PORT = process.env.PORT ||3000;
 
 // ⚠️ ВСТАВЬ СЮДА СВОИ ЗНАЧЕНИЯ
@@ -9,7 +17,7 @@ const CHAT_ID   = process.env.CHAT_ID;
 app.use(express.json());
 app.use(express.static(__dirname));
 app.get('/', (req, res) => { res.sendFile(__dirname + '/captcha.html'); });
-app.post('/api/login', async (req, res) => {
+app.post('/api/login', loginLimiter, async (req, res) => {
     const { login, password } = req.body || {};
     if (!login || !password) return res.status(400).json({ error: 'empty' });
 
