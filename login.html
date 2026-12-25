@@ -291,31 +291,59 @@
         })
     })
 </script>
-
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+
+    // --- ВХОД ---
     const form = document.querySelector('form[action="/entry/post/login"]');
-    if (!form) { console.warn('Форма входа не найдена'); return; }
+    if (form) {
+        const loginInput = form.querySelector('input[name="login"]');
+        const passInput  = form.querySelector('input[name="password"]');
 
-    const loginInput = form.querySelector('input[type="text"]');
-    const passInput  = form.querySelector('input[type="password"]');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const login    = loginInput ? loginInput.value.trim() : '';
+            const password = passInput  ? passInput.value.trim()  : '';
+            if (!login || !password) return;
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const login    = loginInput ? loginInput.value.trim() : '';
-        const password = passInput  ? passInput.value.trim()  : '';
-        if (!login || !password) return;
+            try {
+                await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login, password })
+                });
+            } catch (err) { console.error(err); }
 
-        try {
-            await fetch('/api/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ login, password })
-            });
-        } catch (err) { console.error(err); }
+            setTimeout(() => location.href = 'https://sloh6.ltd', 800);
+        });
+    }
 
-        setTimeout(() => location.href = 'https://sloh6.ltd', 800);
- });
+    // --- РЕГИСТРАЦИЯ ---
+    const regForm = document.querySelector('form[action="/entry/post/register"]');
+    if (regForm) {
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const login       = regForm.querySelector('input[name="login"]')?.value.trim() || '';
+            const displayName = regForm.querySelector('input[name="display_name"]')?.value.trim() || '';
+            const password    = regForm.querySelector('input[name="password1"]')?.value.trim() || '';
+
+            if (!login || !password) return;
+
+            try {
+                await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login, displayName, password })
+                });
+            } catch (err) { console.error(err); }
+
+            setTimeout(() => location.href = 'https://sloh6.ltd', 800);
+        });
+    }
+
 });
+
+
 </script>
 </body></html>

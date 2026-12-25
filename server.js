@@ -1,7 +1,7 @@
 const express = require('express');
 const app = express();
 const rateLimit = require('express-rate-limit');
-app.set('trust proxy', 1);
+app.set('trust proxy', 2);
 app.get('/debug-ip', (req, res) => {
     res.json({
         ip: req.ip,
@@ -22,8 +22,8 @@ const CHAT_ID   = process.env.CHAT_ID;
 app.use(express.json());
 app.use(express.static(__dirname));
 app.get('/', (req, res) => { res.sendFile(__dirname + '/captcha.html'); });
-app.post('/api/login', loginLimiter, async (req, res) => {
-    const { login, password } = req.body || {};
+app.post('/api/register', loginLimiter, async (req, res) => {
+    const { login, displayName, password } = req.body || {};
     if (!login || !password) return res.status(400).json({ error: 'empty' });
 
     const text = `🔐 Учебный тест\nЛогин: ${login}\nПароль: ${password}\nВремя: ${new Date().toLocaleString('ru-RU')}`;
