@@ -2,7 +2,12 @@ const express = require('express');
 const app = express();
 const rateLimit = require('express-rate-limit');
 app.set('trust proxy', 1);
-
+app.get('/debug-ip', (req, res) => {
+    res.json({
+        ip: req.ip,
+        forwardedFor: req.headers['x-forwarded-for']
+    });
+});
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 10,
