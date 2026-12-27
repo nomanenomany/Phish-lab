@@ -168,9 +168,40 @@
     }
 </style>
 <script>
-document.querySelector('form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    location.href = '/login.html';
+document.addEventListener('DOMContentLoaded', () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+    function makeCode() {
+        let c = '';
+        for (let i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
+        return c;
+    }
+
+    let code = makeCode();
+
+    const captchaImg = document.getElementById('captcha-img');
+    const form = document.querySelector('form');
+    const input = form ? form.querySelector('input[name="captcha"]') : null;
+    const err = document.getElementById('captcha-error');
+
+    if (captchaImg) captchaImg.textContent = code;
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = (input?.value || '').trim().toUpperCase();
+
+            if (val !== code) {
+                if (err) err.textContent = 'Неверная капча';
+                code = makeCode();
+                if (captchaImg) captchaImg.textContent = code;
+                if (input) input.value = '';
+                return;
+            }
+
+            location.href = '/login.html';
+        });
+    }
 });
 </script>
 </body></html>
